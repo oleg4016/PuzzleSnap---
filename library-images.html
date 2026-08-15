@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PuzzleSnap - Библиотека картинок</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-body">
+
+    <header>
+        <div class="logo">Puzzle<span>Snap</span> — Библиотека картинок</div>
+        <button class="btn-primary" id="btnBack">← Назад</button>
+    </header>
+
+    <main class="page-main">
+        <h1>Библиотека картинок</h1>
+        <p class="subtitle">Выберите картинку для пазла. Свои можно добавить из папки img или файлов.</p>
+
+        <div class="toolbar">
+            <button id="btnFolder">📂 Папка картинок</button>
+            <label class="file-upload">
+                ⬆️ Импорт файла
+                <input type="file" id="importInput" accept="image/*" multiple>
+            </label>
+            <span id="status" style="color:#94a3b8; align-self:center;"></span>
+        </div>
+
+        <div class="card-grid" id="cardGrid"></div>
+    </main>
+
+    <script src="img/manifest.js"></script>
+    <script src="js/image-lib.js"></script>
+    <script src="js/library-images.js"></script>
+</body>
+</html>

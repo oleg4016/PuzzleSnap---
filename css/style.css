@@ -1,0 +1,280 @@
+:root {
+    --bg-color: #0f172a;
+    --panel-bg: #1e293b;
+    --tray-bg: #162032;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --accent: #f59e0b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --success: #10b981;
+    --radius: 12px;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Header & Controls --- */
+header {
+    background: var(--panel-bg);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 10;
+    min-height: 70px;
+    height: auto;
+    gap: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    row-gap: 10px;
+}
+
+.logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); letter-spacing: -1px; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.logo span { color: var(--text-main); }
+
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,0,0,0.2);
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    white-space: nowrap;
+}
+
+label { font-size: 0.85rem; color: var(--text-muted); }
+
+select, button, .file-upload, input[type="number"], input[type="text"] {
+    background: var(--panel-bg);
+    border: 1px solid #334155;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, border-color 0.2s;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    white-space: nowrap;
+}
+
+select:hover, button:hover, .file-upload:hover { border-color: var(--primary); }
+
+.btn-primary { background: var(--primary); border: none; font-weight: 600; }
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-icon { font-size: 1.2rem; padding: 0 10px; min-width: 40px; }
+
+.btn-toggle.active {
+    background-color: rgba(99, 102, 241, 0.2);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-warning { border-color: var(--accent); color: var(--accent); }
+.btn-warning:hover { background: var(--accent); color: white; }
+
+input[type="file"] { display: none; }
+
+/* Свой размер сетки */
+#customSizeGroup { display: none; align-items: center; gap: 6px; }
+#customSizeGroup.visible { display: flex; }
+#customSizeGroup span { color: var(--text-muted); }
+.size-input {
+    width: 58px;
+    height: 36px;
+    padding: 0 6px;
+    text-align: center;
+}
+.size-input:focus { border-color: var(--primary); }
+
+.timer-display {
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: var(--primary);
+    font-weight: bold;
+    min-width: 50px;
+    text-align: center;
+}
+
+/* --- Switch Toggle --- */
+.switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #334155; transition: .4s; border-radius: 34px;
+}
+.slider:before {
+    position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px;
+    background-color: white; transition: .4s; border-radius: 50%;
+}
+input:checked + .slider { background-color: var(--primary); }
+input:checked + .slider:before { transform: translateX(18px); }
+
+/* --- Game Area --- */
+#game-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.5' fill='%23334155' fill-opacity='0.6'/%3E%3C/svg%3E");
+}
+
+canvas {
+    box-shadow: var(--shadow);
+}
+canvas.draggable { cursor: grab; }
+canvas.draggable:active { cursor: grabbing; }
+
+/* --- Victory Modal --- */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 100;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(5px);
+}
+.modal.visible { opacity: 1; pointer-events: auto; }
+
+.modal-content {
+    background: var(--panel-bg);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    border: 1px solid #334155;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);
+    transform: scale(0.9); transition: transform 0.3s;
+}
+.modal.visible .modal-content { transform: scale(1); }
+
+.modal h2 { margin-bottom: 10px; font-size: 2rem; color: var(--success); }
+.stats { margin: 20px 0; color: var(--text-muted); font-size: 1.1rem; }
+.stats span { color: white; font-weight: bold; }
+
+.modal-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+
+/* --- Help modal --- */
+.help-content {
+    max-width: 520px;
+    text-align: left;
+}
+.help-content ul {
+    list-style: none;
+    margin: 12px 0;
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+.help-content li {
+    padding: 5px 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    border-bottom: 1px solid #243044;
+}
+.help-content li:last-child { border-bottom: none; }
+.help-content b { color: #f8fafc; }
+.help-note { color: #94a3b8; font-size: 0.85rem; margin-bottom: 10px; }
+.help-content h2 { text-align: center; }
+
+/* --- Tooltip --- */
+.tooltip { position: relative; }
+.tooltip:hover::after {
+    content: attr(data-title);
+    position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%);
+    background: #000; color: #fff; padding: 4px 8px; font-size: 12px; border-radius: 4px; white-space: nowrap; z-index: 20;
+    pointer-events: none;
+}
+
+/* --- Library page --- */
+.page-body { overflow: auto; }
+.page-main { padding: 24px; max-width: 1000px; margin: 0 auto; width: 100%; }
+.page-main h1 { font-size: 1.6rem; margin-bottom: 6px; }
+.page-main .subtitle { color: var(--text-muted); margin-bottom: 20px; }
+
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--panel-bg);
+    border: 1px solid #334155;
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--primary); }
+.card.selected { border-color: var(--success); box-shadow: 0 0 0 1px var(--success); }
+
+.card .preview {
+    width: 100%;
+    height: 120px;
+    border-radius: 8px;
+    background: #0b1220;
+}
+.card .name { font-weight: 600; }
+.card .badge { font-size: 0.75rem; color: var(--text-muted); }
+.card-actions { display: flex; gap: 6px; }
+.card-actions button { flex: 1; height: 32px; font-size: 0.8rem; }
+
+/* --- Editor page --- */
+.editor-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; }
+#drawCanvas {
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    touch-action: none;
+    cursor: crosshair;
+}
+.editor-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; }
+.editor-toolbar input[type="text"] { width: 180px; }
+
+/* Mobile Adjustments */
+@media (max-width: 900px) {
+    header { flex-direction: column; gap: 10px; height: auto; padding: 15px; }
+    .controls {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+    .controls::-webkit-scrollbar { height: 0px; }
+
+    .control-group, select, button, .file-upload { flex: 1; min-width: 40px; }
+    .logo { margin-bottom: 5px; }
+}

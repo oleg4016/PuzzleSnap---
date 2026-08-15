@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Cpath d='M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z'/%3E%3C/svg%3E">
+
+    <title>PuzzleSnap - Создай пазл</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Puzzle<span>Snap</span></div>
+
+        <div class="controls">
+            <label class="file-upload tooltip" data-title="Загрузить своё фото">
+                📁
+                <input type="file" id="imageInput" accept="image/*">
+            </label>
+
+            <button id="btnImageLibrary" class="btn-icon tooltip" data-title="Библиотека картинок">
+                🖼️
+            </button>
+
+            <select id="patternSelect" title="Узор"></select>
+
+            <button id="btnEditor" class="btn-icon tooltip" data-title="Создать узор">
+                🎨
+            </button>
+
+            <button id="btnLibrary" class="btn-icon tooltip" data-title="Библиотека узоров">
+                📚
+            </button>
+
+            <select id="difficultySelect">
+                <option value="3">Легкий (3x3)</option>
+                <option value="5" selected>Средний (5x5)</option>
+                <option value="8">Сложный (8x8)</option>
+                <option value="custom">Свой размер</option>
+            </select>
+
+            <div id="customSizeGroup" class="control-group">
+                <input type="number" id="customRows" class="size-input" min="2" max="60" value="16">
+                <span>×</span>
+                <input type="number" id="customCols" class="size-input" min="2" max="60" value="16">
+            </div>
+
+            <div class="control-group">
+                <label>⏱️</label>
+                <label class="switch">
+                    <input type="checkbox" id="timerToggle" checked>
+                    <span class="slider"></span>
+                </label>
+                <div id="timerDisplay" class="timer-display">00:00</div>
+            </div>
+
+            <button id="btnGhost" class="btn-icon btn-toggle tooltip" data-title="Показать/скрыть фон">
+                👁️
+            </button>
+
+            <button id="btnBlur" class="btn-icon btn-toggle active tooltip" data-title="Размытие подсказки">
+                🌫️
+            </button>
+
+            <button id="btnMagnet" class="btn-icon btn-toggle active tooltip" data-title="Магнит (прилипание)">
+                🧲
+            </button>
+
+            <button id="btnGlue" class="btn-icon btn-toggle active tooltip" data-title="Склейка соседних деталей">
+                🧩
+            </button>
+
+            <button id="btnRotate" class="btn-icon btn-toggle tooltip" data-title="Вращение деталей (выкл. по умолчанию)">
+                🔄
+            </button>
+
+            <button id="btnHelp" class="btn-icon tooltip" data-title="Как это работает">
+                ❓
+            </button>
+
+            <button class="btn-icon btn-warning tooltip" data-title="Поднять спрятанные детали" onclick="Puzzle.rescuePieces()">
+                🆙
+            </button>
+
+            <button class="btn-primary" id="startBtn">Старт</button>
+        </div>
+    </header>
+
+    <div id="game-container">
+        <canvas id="puzzleCanvas" class="draggable"></canvas>
+    </div>
+
+    <!-- Victory Modal -->
+    <div class="modal" id="victoryModal">
+        <div class="modal-content">
+            <h2>🎉 Победа!</h2>
+            <div class="stats">
+                Время сборки: <span id="finalTime">00:00</span>
+            </div>
+            <p style="color:#94a3b8; margin-bottom: 20px;">Отличная работа!</p>
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="restartGame()">Заново</button>
+                <button onclick="downloadScreenshot()">📸 Скриншот</button>
+                <button onclick="closeModal()" style="background:transparent; border:1px solid #475569;">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content help-content">
+            <h2>❓ Как это работает</h2>
+            <ul>
+                <li>📁 <b>Загрузить фото</b> — выбрать свою картинку для пазла.</li>
+                <li>🖼️ <b>Библиотека картинок</b> — выбрать готовую картинку (времена года, игры и др.) или добавить свои из папки/файлов.</li>
+                <li><b>Узор</b> (список) — форма деталей: классика, плитки, соты, фигуры и свои узоры.</li>
+                <li>🎨 <b>Создать узор</b> — нарисовать свой контур детали.</li>
+                <li>📚 <b>Библиотека узоров</b> — посмотреть и выбрать узор с превью.</li>
+                <li><b>Сложность</b> — размер сетки (или «Свой размер», например 16×16).</li>
+                <li>⏱️ <b>Таймер</b> — включить/выключить счёт времени.</li>
+                <li>👁️ <b>Фон</b> — показать/скрыть подсказку (полупрозрачную картинку).</li>
+                <li>🌫️ <b>Размытие</b> — включить/выключить размытие подсказки.</li>
+                <li>🧲 <b>Магнит</b> — притягивание детали к месту при отпускании.</li>
+                <li>🧩 <b>Склейка</b> — соседние подходящие детали склеиваются в группу.</li>
+                <li>🔄 <b>Вращение</b> — детали можно поворачивать на 90°. Кликните по детали, чтобы повернуть её (или клавиша R / правая кнопка при перетаскивании).</li>
+                <li>🆙 <b>Спасение</b> — вернуть разбросанные детали в «карман».</li>
+                <li><b>Старт</b> — начать/пересоздать пазл.</li>
+            </ul>
+            <p class="help-note">Собирайте детали в поле, детали встают на место, когда поднесены близко. Победа — когда всё собрано.</p>
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="closeHelp()">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/patterns.js"></script>
+    <script src="js/core.js"></script>
+    <script src="img/manifest.js"></script>
+    <script src="js/image-lib.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

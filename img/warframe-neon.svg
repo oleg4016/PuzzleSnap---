@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#060d1a"/>
+<g stroke="#0e7490" stroke-width="2"><line x1="0" y1="120" x2="800" y2="120"/><line x1="0" y1="240" x2="800" y2="240"/><line x1="0" y1="360" x2="800" y2="360"/><line x1="0" y1="480" x2="800" y2="480"/><line x1="160" y1="0" x2="160" y2="600"/><line x1="320" y1="0" x2="320" y2="600"/><line x1="480" y1="0" x2="480" y2="600"/><line x1="640" y1="0" x2="640" y2="600"/></g>
+<polygon points="400,80 520,200 400,320 280,200" fill="none" stroke="#22d3ee" stroke-width="5"/>
+<polygon points="400,140 460,200 400,260 340,200" fill="#22d3ee" opacity="0.25" stroke="#22d3ee" stroke-width="3"/>
+<line x1="280" y1="200" x2="520" y2="200" stroke="#fbbf24" stroke-width="4"/>
+<circle cx="400" cy="200" r="14" fill="#fbbf24"/>
+<g fill="#22d3ee"><circle cx="120" cy="90" r="5"/><circle cx="680" cy="130" r="5"/><circle cx="100" cy="500" r="5"/><circle cx="700" cy="520" r="5"/></g>
+</svg>

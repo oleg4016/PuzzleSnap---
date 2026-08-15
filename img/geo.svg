@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#0f172a"/>
+<g>
+<polygon points="0,0 200,0 0,150" fill="#6366f1"/>
+<polygon points="200,0 400,0 200,150 0,150" fill="#818cf8" opacity="0.9"/>
+<polygon points="400,0 600,0 400,150 200,150" fill="#f59e0b"/>
+<polygon points="600,0 800,0 800,150 600,150 800,0 800,150" fill="#fbbf24" opacity="0.9"/>
+<polygon points="0,150 200,150 200,300 0,300 0,150" fill="#22c55e" opacity="0.9"/>
+<polygon points="200,150 400,150 400,300 200,300" fill="#10b981"/>
+<polygon points="400,150 600,150 600,300 400,300" fill="#06b6d4"/>
+<polygon points="600,150 800,150 800,300 600,300" fill="#0ea5e9" opacity="0.9"/>
+<polygon points="0,300 200,300 200,450 0,450" fill="#f43f5e"/>
+<polygon points="200,300 400,300 400,450 200,450" fill="#ef4444" opacity="0.9"/>
+<polygon points="400,300 600,300 600,450 400,450" fill="#8b5cf6"/>
+<polygon points="600,300 800,300 800,450 600,450" fill="#a855f7" opacity="0.9"/>
+<polygon points="0,450 200,450 200,600 0,600" fill="#facc15"/>
+<polygon points="200,450 400,450 400,600 200,600" fill="#fbbf24" opacity="0.9"/>
+<polygon points="400,450 600,450 600,600 400,600" fill="#fb7185"/>
+<polygon points="600,450 800,450 800,600 600,600" fill="#fda4af" opacity="0.9"/>
+</g>
+</svg>
